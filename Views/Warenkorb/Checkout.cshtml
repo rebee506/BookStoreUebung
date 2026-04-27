@@ -1,0 +1,62 @@
+﻿@model BookStore.Models.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<h2 class="mb-4">Checkout</h2>
+
+<form asp-action="Checkout" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="Rechnungsadresse" class="form-label"></label>
+        <input asp-for="Rechnungsadresse" class="form-control" />
+        <span asp-validation-for="Rechnungsadresse" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Lieferadresse" class="form-label"></label>
+        <input asp-for="Lieferadresse" class="form-control" />
+        <span asp-validation-for="Lieferadresse" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Telefonnummer" class="form-label"></label>
+        <input asp-for="Telefonnummer" class="form-control" />
+        <span asp-validation-for="Telefonnummer" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Zahlungsart" class="form-label"></label>
+        <select asp-for="Zahlungsart" class="form-select">
+            <option value="">Bitte wählen</option>
+            <option value="Rechnung">Rechnung</option>
+            <option value="Kreditkarte">Kreditkarte</option>
+        </select>
+        <span asp-validation-for="Zahlungsart" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Bestellung abschicken
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Zurück zum Warenkorb
+    </a>
+</form>
+
+@section Scripts {
+    @{
+        //Client Validierung
+        //Validierungsregeln werden aus den DataAnnotations im ViewModel übernommen
+        //Eingabefelder zb Pflichtfelder oder ungültige Emails werden im Browser angezeigt und nicht erst nach dem Absenden (serverseitig)
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

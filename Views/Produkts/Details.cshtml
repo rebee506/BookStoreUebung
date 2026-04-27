@@ -1,0 +1,51 @@
+﻿@model BookStore.Models.Produkt
+
+@{
+    ViewData["Title"] = "Produktdetails";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <!-- Bildbereich -->
+        <div class="col-md-5 mb-4">
+            <div class="card shadow">
+                <img src="@Model.ImgUrl" class="card-img-top" style="height:400px; object-fit:cover;" alt="@Model.Name" />
+            </div>
+        </div>
+
+        <!-- Infobereich -->
+        <div class="col-md-7">
+            <h1 class="mb-3">@Model.Name</h1>
+
+            <p class="fs-4 text-success fw-bold">
+                @Model.Preis €
+            </p>
+
+            <p class="text-muted">
+                Kategorie: @Model.Typ?.Name
+            </p>
+
+            <hr />
+
+            <h4>Beschreibung</h4>
+            <p>
+                @Model.Beschreibung
+            </p>
+
+            <div class="mt-4">
+                <form asp-controller="Warenkorb" asp-action="Hinzufuegen" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" name="produktId" value="@Model.Id" />
+                    <input type="hidden" name="name" value="@Model.Name" />
+                    <input type="hidden" name="preis" value="@Model.Preis" />
+                    <input type="hidden" name="imgUrl" value="@Model.ImgUrl" />
+
+                    <button type="submit" class="btn btn-primary">
+                        In den Warenkorb
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

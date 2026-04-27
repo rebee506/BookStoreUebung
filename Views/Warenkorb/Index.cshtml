@@ -1,0 +1,67 @@
+﻿@model List<BookStore.Models.Warenkorb>
+
+@{
+    ViewData["Title"] = "Warenkorb";
+    decimal gesamtsumme = Model.Sum(item => item.Gesamtpreis);
+}
+
+<h1 class="mb-4">Warenkorb</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Ihr Warenkorb ist leer.
+    </div>
+
+    <a asp-controller="Produkts" asp-action="Index" class="btn btn-primary">
+        Weiter einkaufen
+    </a>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Bild</th>
+                    <th>Produkt</th>
+                    <th>Preis</th>
+                    <th>Menge</th>
+                    <th>Zwischensumme</th>
+                    <th>Aktion</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <img src="@item.ImgUrl" alt="@item.ProduktName" style="width:80px; height:100px; object-fit:cover;" />
+                        </td>
+                        <td>@item.ProduktName</td>
+                        <td>@item.Preis €</td>
+                        <td>@item.Menge</td>
+                        <td>@item.Gesamtpreis €</td>
+                        <td>
+                            <a asp-action="Entfernen"
+                               asp-route-produktId="@item.ProduktId"
+                               class="btn btn-danger btn-sm">
+                                Entfernen
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="text-end mt-3">
+        <h4>Gesamtsumme: <span class="text-success">@gesamtsumme €</span></h4>
+    </div>
+
+    <div class="mt-3">
+        <a asp-action="Leeren" class="btn btn-warning">Warenkorb leeren</a>
+        <a asp-controller="Produkts" asp-action="Index" class="btn btn-secondary">Weiter einkaufen</a>
+        <a asp-action="Checkout" class="btn btn-success">Zur Kasse</a>
+    </div>
+}

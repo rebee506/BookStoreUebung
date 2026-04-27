@@ -1,0 +1,66 @@
+﻿@model BookStore.Models.Bestellung
+
+@{
+    ViewData["Title"] = "Rechnung";
+}
+
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h1 class="mb-4">Rechnung</h1>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h5>Rechnungsdaten</h5>
+                <p>
+                    <strong>Rechnungsnummer:</strong> @Model.Id <br />
+                    <strong>Datum:</strong> @Model.Bestelldatum <br />
+                </p>
+            </div>
+
+            <div class="col-md-6">
+                <h5>Kundendaten</h5>
+                <p>
+                    <strong>Name:</strong> @Model.Kunde?.Benutzername <br />
+                    <strong>E-Mail:</strong> @Model.Kunde?.Email <br />
+                    <strong>Telefon:</strong> @Model.Kunde?.Telefonnummer <br />
+                    <strong>Rechnungsadresse:</strong> @Model.Kunde?.Addresse <br />
+                    <strong>Lieferadresse:</strong> @Model.Lieferadresse
+                </p>
+            </div>
+        </div>
+
+        <h5>Bestellte Produkte</h5>
+
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Produkt</th>
+                        <th>Menge</th>
+                        <th>Einzelpreis</th>
+                        <th>Gesamtpreis</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Bestelldetails)
+                    {
+                        <tr>
+                            <td>@item.Produkt?.Name</td>
+                            <td>@item.Menge</td>
+                            <td>@item.Preis €</td>
+                            <td>@(item.Menge * item.Preis) €</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-end mt-4">
+            <h4>Gesamtsumme: <span class="text-success">@Model.Gesamtsumme €</span></h4>
+        </div>
+
+        <div class="mt-4">
+            <a asp-controller="Produkts" asp-action="Index" class="btn btn-primary">Weiter einkaufen</a>
+        </div>
+    </div>
+</div>

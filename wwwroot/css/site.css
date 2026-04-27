@@ -1,0 +1,210 @@
+/*Google Fonts*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* Schriftgröße für kleinere Geräte */
+html {
+    font-size: 14px;
+}
+
+/* Schriftgröße auf Tablets und Desktop */
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+/* Fokus-Effekt bei Buttons, Links und Formularfeldern */
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+/* volle Höhe für Seite */
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+/* Abstand unten Footer */
+body {
+    margin-bottom: 60px;
+}
+
+/* Farbvariablen*/
+:root {
+    --main-blue: #1e6fae;
+    --dark-blue: #164f7d;
+    --light-blue: #eaf4ff; 
+    --accent-blue: #4da3ff;
+    --text-dark: #1f2937; 
+}
+
+body {
+    font-family: 'Poppins', sans-serif; 
+    background: linear-gradient(180deg, #f6fbff 0%, #ffffff 100%); 
+    color: var(--text-dark);
+}
+
+/* oberes Menü */
+.navbar {
+    background: linear-gradient(90deg, var(--dark-blue), var(--main-blue)) !important;
+    padding: 1rem 2rem;
+}
+
+/* BookStore Logo*/
+.navbar-brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: white !important;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    color: white !important;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: #d7ecff !important;
+}
+
+.dropdown-menu {
+    border-radius: 14px;
+    border: none;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); 
+}
+
+.dropdown-item:hover {
+    background-color: var(--light-blue);
+}
+
+/* Überschriften */
+h1, h2, h3 {
+    font-weight: 700;
+    color: var(--dark-blue);
+}
+
+/* Produktanzeige */
+.card {
+    border: 1px solid #d7e9f8;
+    border-radius: 18px; 
+    overflow: hidden;
+    transition: all 0.25s ease-in-out; /* Animation */
+    background-color: white;
+}
+
+.card:hover {
+    transform: translateY(-6px); /* leicht nach oben */
+    box-shadow: 0 12px 30px rgba(30, 111, 174, 0.18);
+}
+
+.card-img-top {
+    border-bottom: 1px solid #e4eef8;
+}
+
+.card-title {
+    color: var(--dark-blue);
+    font-weight: 600;
+}
+
+/* Buttons*/
+.btn {
+    border-radius: 999px; 
+    padding: 0.55rem 1.2rem;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-primary {
+    background-color: var(--main-blue);
+    border-color: var(--main-blue);
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-blue);
+    border-color: var(--dark-blue);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background-color: #2d9c72;
+    border-color: #2d9c72;
+}
+
+.btn-success:hover {
+    background-color: #247d5b;
+    border-color: #247d5b;
+    transform: translateY(-2px);
+}
+
+.btn-warning {
+    color: white;
+    background-color: #f4a261;
+    border-color: #f4a261;
+}
+
+.btn-warning:hover {
+    color: white;
+    background-color: #e98b3a;
+    border-color: #e98b3a;
+}
+
+.btn-danger:hover,
+.btn-secondary:hover {
+    transform: translateY(-2px);
+}
+
+/* Tabelle */
+.table {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table thead {
+    background-color: var(--light-blue);
+    color: var(--dark-blue);
+}
+
+/* Inputfelder, Selectboxen */
+.form-control,
+.form-select {
+    border-radius: 12px;
+    border: 1px solid #cfe2f3;
+}
+
+/* Eingabefeldern Fokus*/
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 0.2rem rgba(77, 163, 255, 0.2);
+}
+
+/* Footer */
+.footer {
+    background-color: #f2f8ff;
+    padding: 1rem 0;
+    margin-top: 3rem;
+}
+
+/* Handy */
+@media (max-width: 768px) 
+{
+    /* Logo absolut position entfernen*/
+    .navbar-brand {
+        position: static;
+        transform: none;
+        font-size: 1.4rem;
+    }
+
+    /* Navbar kleiner machen */
+    .navbar {
+        padding: 0.8rem 1rem;
+    }
+}

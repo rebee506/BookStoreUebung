@@ -1,0 +1,42 @@
+﻿@model BookStore.Models.Register
+
+<h2 class="mb-4">Registrieren</h2>
+
+<form asp-controller="Account" asp-action="Register" method="post">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Benutzername"></label>
+        <input asp-for="Benutzername" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Addresse"></label>
+        <input asp-for="Addresse" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Telefonnummer"></label>
+        <input asp-for="Telefonnummer" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Passwort"></label>
+        <input asp-for="Passwort" type="password" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Registrieren</button>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

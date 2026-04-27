@@ -1,0 +1,125 @@
+﻿@using BookStore.Models
+@{
+    ViewData["Title"] = "Statistik";
+    
+    //zeigt die 5 meistbestellten Produkte
+    var topProdukte = ViewBag.TopProdukte as List<StatistikViewModel>;
+    
+    //zeigt die 5 am seltesten bestellten Produkte
+    var lowProdukte = ViewBag.LowProdukte as List<StatistikViewModel>;
+
+    //zeigt alle Bestellungen der letzten 4Wochen: Bestellnr, Datum, Kunde, Lieferadresse, Gesamtsumme
+    var letzteBestellungen = ViewBag.LetzteBestellungen as List<Bestellung>;
+}
+
+<h1 class="mb-4">Statistik</h1>
+
+<div class="row">
+    <!-- Top 5 meistbestellte Produkte -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow h-100">
+            <div class="card-header bg-success text-white">5 meistbestellte Produkte</div>
+
+            <div class="card-body">
+                @if (topProdukte != null && topProdukte.Any())
+                {
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Produkt</th>
+                                <th>Menge</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in topProdukte)
+                            {
+                                <tr>
+                                    <td>@item.ProduktName</td>
+                                    <td>@item.Menge</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p>Keine Daten vorhanden.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- 5 am seltensten bestellte Produkte -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow h-100">
+            <div class="card-header bg-warning">
+                5 am seltensten bestellte Produkte
+            </div>
+            <div class="card-body">
+                @if (lowProdukte != null && lowProdukte.Any())
+                {
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Produkt</th>
+                                <th>Menge</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in lowProdukte)
+                            {
+                                <tr>
+                                    <td>@item.ProduktName</td>
+                                    <td>@item.Menge</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p>Keine Daten vorhanden.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bestellungen der letzten 4 Wochen -->
+<div class="card shadow mt-4">
+    <div class="card-header bg-primary text-white">
+        Bestellungen der letzten 4 Wochen
+    </div>
+    <div class="card-body">
+        @if (letzteBestellungen != null && letzteBestellungen.Any())
+        {
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Bestellnummer</th>
+                        <th>Bestelldatum</th>
+                        <th>Kunde</th>
+                        <th>Lieferadresse</th>
+                        <th>Gesamtsumme</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var bestellung in letzteBestellungen)
+                    {
+                        <tr>
+                            <td>@bestellung.Id</td>
+                            <td>@bestellung.Bestelldatum</td>
+                            <td>@bestellung.Kunde?.Benutzername</td>
+                            <td>@bestellung.Lieferadresse</td>
+                            <td>@bestellung.Gesamtsumme €</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>Keine Bestellungen in den letzten 4 Wochen vorhanden.</p>
+        }
+    </div>
+</div>

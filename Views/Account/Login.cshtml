@@ -1,0 +1,31 @@
+﻿@model BookStore.Models.Login
+
+<h2 class="mb-4">Login</h2>
+
+<!-- Login Formular-->
+<form asp-action="Login" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Email"></label> <!--Label-->
+        <input asp-for="Email" class="form-control" />  <!--Eingabefeld (model.Email)-->
+        <span asp-validation-for="Email" class="text-danger"></span>    <!--Validierung-->
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Passwort"></label>
+        <input asp-for="Passwort" class="form-control" type="password" />
+        <span asp-validation-for="Passwort" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Login</button>
+
+    <a asp-action="Register" class="btn btn-secondary">Registrieren</a>
+</form>
+
+@section Scripts {
+    @{
+        //Validierung wird im Browser geprüft, Fehler werden sofort angezeigt
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
